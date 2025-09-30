@@ -1,0 +1,227 @@
+<!doctype html>
+<html>
+<head>
+    <!-- Add farming-themed favicon and Open Graph image for better representation -->
+    <link rel="icon" type="image/png" href="https://img.icons8.com/color/48/000000/tractor.png">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80">
+    <!-- Farming-themed color palette -->
+    <meta name="theme-color" content="#56ab2f">
+    <!-- Farming hero image for visual appeal -->
+    <style>
+      body {
+        background: linear-gradient(120deg, #f6fbe8 0%, #e0f7fa 100%);
+      }
+      .farm-hero {
+        width: 100%;
+        max-width: 700px;
+        margin: 2rem auto 0 auto;
+        border-radius: 18px;
+        box-shadow: 0 6px 32px rgba(56, 171, 47, 0.12);
+        display: block;
+      }
+      #live-tip {
+        background: linear-gradient(90deg, #f9d423 0%, #ff4e50 100%);
+        color: #2d3a1d;
+        padding: 1rem 1.5rem;
+        border-radius: 12px;
+        margin: 2.5rem auto 1.5rem auto;
+        max-width: 500px;
+        font-weight: 500;
+        box-shadow: 0 2px 8px rgba(255, 78, 80, 0.08);
+        font-size: 1.1rem;
+        text-align: center;
+        letter-spacing: 0.01em;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.7rem;
+      }
+      @media (max-width: 600px) {
+        .farm-hero {
+          max-width: 98vw;
+        }
+        #live-tip {
+          padding: 0.7rem 0.5rem;
+          font-size: 1rem;
+        }
+      }
+    </style>
+    <meta charset="utf-8">
+    <title>Farm Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+      body {
+        background: #f6fbe8;
+        font-family: 'Segoe UI', Arial, sans-serif;
+        margin: 0;
+        color: #2d3a1d;
+      }
+      header {
+        background: linear-gradient(90deg, #a8e063 0%, #56ab2f 100%);
+        color: #fff;
+        padding: 2rem 0 1rem 0;
+        text-align: center;
+        box-shadow: 0 2px 8px rgba(56, 171, 47, 0.1);
+      }
+      header h1 {
+        margin: 0 0 0.5rem 0;
+        font-size: 2.5rem;
+        letter-spacing: 2px;
+      }
+      nav {
+        margin-top: 0.5rem;
+      }
+      nav a {
+        color: #fff;
+        text-decoration: none;
+        margin: 0 1.5rem;
+        font-weight: bold;
+        font-size: 1.1rem;
+        transition: text-shadow 0.2s;
+      }
+      nav a:hover {
+        text-shadow: 0 2px 8px #fff, 0 0 2px #56ab2f;
+      }
+      .container {
+        background: #fff;
+        max-width: 500px;
+        margin: 2.5rem auto;
+        padding: 2rem 2.5rem;
+        border-radius: 18px;
+        box-shadow: 0 4px 24px rgba(56, 171, 47, 0.08);
+        text-align: center;
+      }
+      .container h2 {
+        margin-top: 0;
+        color: #56ab2f;
+        font-size: 2rem;
+      }
+      ul {
+        list-style: none;
+        padding: 0;
+        margin: 2rem 0 0 0;
+      }
+      li {
+        background: #eaf7d3;
+        margin: 1rem 0;
+        padding: 1.2rem 1rem;
+        border-radius: 12px;
+        font-size: 1.1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.7rem;
+        box-shadow: 0 1px 4px rgba(56, 171, 47, 0.05);
+      }
+      li a {
+        color: #388e3c;
+        text-decoration: none;
+        font-weight: 600;
+        transition: color 0.2s;
+      }
+      li a:hover {
+        color: #1b5e20;
+        text-decoration: underline;
+      }
+      @media (max-width: 600px) {
+        .container {
+          padding: 1rem 0.5rem;
+        }
+        header h1 {
+          font-size: 1.5rem;
+        }
+      }
+    </style>
+</head>
+<body>
+  <header>
+    
+    <h1>🌾AGRIMATE </h1>
+    <nav>
+      <a href="seeds.html">Seeds</a>
+      <a href="water.html">Water</a>
+      <a href="workers.html">Workers</a>
+        <a href="farm.html">Management tips</a>
+        <a href="weather.html">Weather</a>
+    </nav>
+  </header>
+<!-- Live Attractive Animation -->
+<div id="live-tip">
+    <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+        <circle cx="16" cy="16" r="14" fill="#f9d423" stroke="#ff4e50" stroke-width="2"/>
+        <path d="M16 8v8l6 3" stroke="#ff4e50" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    <span id="tip-text">Tip: Water your crops early in the morning for best results!</span>
+</div>
+
+<!-- Dark/Light Mode Toggle Button -->
+<div style="text-align:center; margin-bottom:1.5rem;">
+    <button id="toggle-mode" style="background:#56ab2f;color:#fff;border:none;padding:0.7rem 1.5rem;border-radius:8px;font-size:1rem;cursor:pointer;box-shadow:0 2px 8px rgba(56,171,47,0.08);transition:background 0.2s;">
+        🌙 Dark Mode
+    </button>
+</div>
+
+<script>
+    // Live animation: cycling tips
+    const tips = [
+        "Tip: Water your crops early in the morning for best results!",
+        "Tip: Rotate your crops to keep soil healthy.",
+        "Tip: Use mulch to retain soil moisture.",
+        "Tip: Check weather forecasts before planting.",
+        "Tip: Composting enriches your soil naturally."
+    ];
+    let tipIdx = 0;
+    setInterval(() => {
+        tipIdx = (tipIdx + 1) % tips.length;
+        document.getElementById('tip-text').textContent = tips[tipIdx];
+    }, 3500);
+
+    // Dark/Light mode toggle
+    const btn = document.getElementById('toggle-mode');
+    let dark = false;
+    btn.onclick = function() {
+        dark = !dark;
+        if (dark) {
+            document.body.style.background = "#23272e";
+            document.body.style.color = "#f6fbe8";
+            document.querySelector('header').style.background = "linear-gradient(90deg,#23272e 0%,#23272e 100%)";
+            document.querySelector('header').style.color = "#f6fbe8";
+            document.querySelectorAll('.container, li').forEach(el => {
+                el.style.background = "#2d313a";
+                el.style.color = "#f6fbe8";
+            });
+            document.querySelectorAll('a').forEach(a => a.style.color = "#90ee90");
+            btn.textContent = "☀️ Light Mode";
+            btn.style.background = "#23272e";
+            btn.style.color = "#f6fbe8";
+        } else {
+            document.body.style.background = "";
+            document.body.style.color = "";
+            document.querySelector('header').style.background = "";
+            document.querySelector('header').style.color = "";
+            document.querySelectorAll('.container, li').forEach(el => {
+                el.style.background = "";
+                el.style.color = "";
+            });
+            document.querySelectorAll('a').forEach(a => a.style.color = "");
+            btn.textContent = "🌙 Dark Mode";
+            btn.style.background = "#56ab2f";
+            btn.style.color = "#fff";
+        }
+    };
+</script>
+  <div class="container">
+    <h2>Welcome to FarmHelper</h2>
+    <p>Select a tool:</p>
+    <ul>
+      <li>🌱 <a href="seeds.html">Seed Calculator</a> — estimate seeds for any farm size.</li>
+      <li>💧 <a href="water.html">Water Calculator</a> — daily or weekly water needs.</li>
+      <li>👩‍🌾 <a href="workers.html">Workers Calculator</a> — estimate number of workers required.</li>
+       <li>🌾 <a href="farm.html">Farm Management</a> — tools for managing your farm.</li>
+
+
+
+    </ul>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Water Calculator</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #e0f7fa 0%, #b2ebf2 100%);
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            min-height: 100vh;
+        }
+        header {
+            background: #0097a7;
+            color: #fff;
+            padding: 1.5rem 0 1rem 0;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        header h1 {
+            margin: 0 0 0.5rem 0;
+            font-size: 2.2rem;
+            letter-spacing: 1px;
+        }
+        nav {
+            margin-top: 0.5rem;
+        }
+        nav a {
+            color: #e0f7fa;
+            text-decoration: none;
+            margin: 0 1.2rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        nav a:hover {
+            color: #fff;
+            text-decoration: underline;
+        }
+        .container {
+            background: #fff;
+            max-width: 400px;
+            margin: 2.5rem auto;
+            padding: 2.5rem 2rem 2rem 2rem;
+            border-radius: 18px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+        }
+        .container h2 {
+            margin-top: 0;
+            color: #0097a7;
+            font-size: 1.4rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        label {
+            display: block;
+            margin-top: 1.1rem;
+            margin-bottom: 0.3rem;
+            color: #00796b;
+            font-weight: 500;
+        }
+        input[type="number"] {
+            width: 100%;
+            padding: 0.6rem;
+            border: 1px solid #b2ebf2;
+            border-radius: 6px;
+            font-size: 1rem;
+            background: #f1fafd;
+            margin-bottom: 0.2rem;
+            transition: border 0.2s;
+        }
+        input[type="number"]:focus {
+            border: 1.5px solid #0097a7;
+            outline: none;
+            background: #e0f7fa;
+        }
+        button {
+            display: block;
+            width: 100%;
+            margin: 1.5rem 0 0.7rem 0;
+            padding: 0.8rem;
+            background: #0097a7;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            box-shadow: 0 2px 8px rgba(0,151,167,0.08);
+        }
+        button:hover {
+            background: #00796b;
+        }
+        .result {
+            margin-top: 1.2rem;
+            padding: 1rem;
+            background: #e0f7fa;
+            border-radius: 6px;
+            color: #006064;
+            font-size: 1.1rem;
+            min-height: 2.2rem;
+            text-align: center;
+            box-shadow: 0 1px 4px rgba(0,151,167,0.05);
+        }
+        @media (max-width: 500px) {
+            .container {
+                padding: 1.2rem 0.7rem 1rem 0.7rem;
+                max-width: 98vw;
+            }
+            header h1 {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header>
+        <h1>💧 Water Calculator</h1>
+        <nav>
+            <a href="index.html">Dashboard</a>
+            <a href="seeds.html">Seeds</a>
+            <a href="workers.html">Workers</a>
+            <a href="farm.html">Management tips</a>
+            <a href="weather.html">Weather</a>
+        </nav>
+    </header>
+    <div class="container">
+        <h2>Estimate Water Needs</h2>
+        <label>Farm area (m²)</label>
+        <input id="waterArea" type="number" value="500">
+        <label>Liters per m² per day</label>
+        <input id="waterRate" type="number" value="5">
+        <label>Days</label>
+        <input id="waterDays" type="number" value="1">
+        <button onclick="calcWater()">Calculate</button>
+        <div class="result" id="waterResult">Enter details to see results</div>
+    </div>
+    <script>
+        function calcWater() {
+            const area = parseFloat(document.getElementById('waterArea').value) || 0;
+            const rate = parseFloat(document.getElementById('waterRate').value) || 0;
+            const days = parseFloat(document.getElementById('waterDays').value) || 0;
+            const total = area * rate * days;
+            const resultDiv = document.getElementById('waterResult');
+            if (area > 0 && rate > 0 && days > 0) {
+                resultDiv.textContent = `Total water needed: ${total.toLocaleString()} liters`;
+            } else {
+                resultDiv.textContent = 'Please enter valid values for all fields.';
+            }
+        }
+    </script>
+</body>
+</html>

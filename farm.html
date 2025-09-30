@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farm Management Tips</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>🌾 Farm Management Tips</h1>
+        <nav>
+            <a href="index.html">Dashboard</a>
+            <a href="seeds.html">Seeds</a>
+            <a href="water.html">Water</a>
+            <a href="workers.html">Workers</a>
+            <a href="weather.html">Weather</a>
+        </nav>
+    </header>
+    <main>
+        <section id="tips-section" style="width: 100vw; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; margin-top: 2rem;">
+            <div id="tip-box" style="position: relative; min-width: 300px; background: #f8f8f8; padding: 2rem; border-radius: 1rem; box-shadow: 0 4px 16px rgba(0,0,0,0.1); transition: transform 0.8s cubic-bezier(.68,-0.55,.27,1.55), opacity 0.8s; transform: translateX(100vw); opacity: 0; margin-top: 2rem;"></div>
+                <h2 id="tip-level">Beginner Tip</h2>
+                <p id="tip-text">Start with easy-to-grow crops like lettuce, radishes, or beans to build your confidence.</p>
+            </div>
+        </section>
+    </main>
+    <footer style="width:100vw; text-align:center; padding:1rem 0; background:#e8e8e8; color:#333; margin-top:2rem;">
+        &copy; 2024 Farm Management. All rights reserved.
+    </footer>
+    <script>
+        const tips = [
+            // Beginner Tips
+            {
+                level: "Beginner Tip",
+                text: "Start with easy-to-grow crops like lettuce, radishes, or beans to build your confidence."
+            },
+            {
+                level: "Beginner Tip",
+                text: "Water your plants early in the morning to reduce evaporation and prevent diseases."
+            },
+            {
+                level: "Beginner Tip",
+                text: "Use quality seeds and plant them at the recommended depth for best results."
+            },
+            {
+                level: "Beginner Tip",
+                text: "Keep your garden weed-free to reduce competition for nutrients and water."
+            },
+            {
+                level: "Beginner Tip",
+                text: "Label your plants to remember what you planted and where."
+            },
+            // Intermediate Tips
+            {
+                level: "Intermediate Tip",
+                text: "Rotate your crops each season to maintain soil fertility and reduce pests."
+            },
+            {
+                level: "Intermediate Tip",
+                text: "Test your soil regularly and add compost to improve its structure and nutrients."
+            },
+            {
+                level: "Intermediate Tip",
+                text: "Mulch around plants to retain moisture and suppress weeds."
+            },
+            {
+                level: "Intermediate Tip",
+                text: "Prune your plants to encourage healthy growth and higher yields."
+            },
+            {
+                level: "Intermediate Tip",
+                text: "Monitor for pests and diseases, and act quickly to prevent spread."
+            },
+            // Pro Tips
+            {
+                level: "Pro Tip",
+                text: "Implement drip irrigation systems for efficient water use and healthier plants."
+            },
+            {
+                level: "Pro Tip",
+                text: "Use integrated pest management (IPM) to control pests with minimal chemicals."
+            },
+            {
+                level: "Pro Tip",
+                text: "Analyze weather patterns and plan your planting schedule accordingly."
+            },
+            {
+                level: "Pro Tip",
+                text: "Adopt precision farming techniques for optimal resource use."
+            },
+            {
+                level: "Pro Tip",
+                text: "Keep detailed records of your farming activities to track progress and improve."
+            }
+        ];
+
+        let currentTip = 0;
+        const tipBox = document.getElementById('tip-box');
+        const tipLevel = document.getElementById('tip-level');
+        const tipText = document.getElementById('tip-text');
+
+        function showTip(index) {
+            tipLevel.textContent = tips[index].level;
+            tipText.textContent = tips[index].text;
+        }
+
+        function animateTips() {
+            // Slide out to left
+            tipBox.style.transform = 'translateX(-100vw)';
+            tipBox.style.opacity = '0';
+            setTimeout(() => {
+                showTip(currentTip);
+                // Move to right off-screen instantly (no transition)
+                tipBox.style.transition = 'none';
+                tipBox.style.transform = 'translateX(100vw)';
+                // Force reflow
+                void tipBox.offsetWidth;
+                // Slide in from right
+                tipBox.style.transition = 'transform 0.8s cubic-bezier(.68,-0.55,.27,1.55), opacity 0.8s';
+                tipBox.style.transform = 'translateX(0)';
+                tipBox.style.opacity = '1';
+                currentTip = (currentTip + 1) % tips.length;
+            }, 800);
+            setTimeout(animateTips, 4800);
+        }
+
+        // Initial state
+        tipBox.style.transform = 'translateX(0)';
+        tipBox.style.opacity = '1';
+
+        window.onload = animateTips;
+    </script>
+    
+</body>
+</html>

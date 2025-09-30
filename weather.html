@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Weekly Weather Forecast - Thohoyandou, Limpopo</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #74ebd5 0%, #ACB6E5 100%);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 500px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+        .location {
+            text-align: center;
+            font-size: 1.1em;
+            color: #2d5c7f;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+        .current-weather {
+            background: #fff;
+            border-radius: 18px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+            padding: 32px 24px;
+            text-align: center;
+            margin-bottom: 32px;
+            position: relative;
+        }
+        .current-weather .day {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #3a3a3a;
+        }
+        .current-weather .icon {
+            font-size: 4em;
+            margin: 16px 0;
+        }
+        .current-weather .temp {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #2193b0;
+        }
+        .current-weather .desc {
+            font-size: 1.2em;
+            color: #555;
+            margin-top: 8px;
+        }
+        .week-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .week-list li {
+            display: flex;
+            align-items: center;
+            background: rgba(255,255,255,0.85);
+            border-radius: 12px;
+            margin-bottom: 12px;
+            padding: 14px 18px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            transition: background 0.2s;
+        }
+        .week-list li:hover {
+            background: #e0f7fa;
+        }
+        .week-list .day {
+            flex: 1;
+            font-weight: 500;
+            color: #333;
+        }
+        .week-list .icon {
+            font-size: 1.7em;
+            margin-right: 16px;
+        }
+        .week-list .temp {
+            font-weight: bold;
+            color: #2193b0;
+            margin-left: 16px;
+        }
+        @media (max-width: 600px) {
+            .container { padding: 8px; }
+            .current-weather { padding: 18px 8px; }
+        }
+         body {
+        font-family: 'Segoe UI', Arial, sans-serif;
+        background: linear-gradient(135deg, #e6ffed 0%, #b6fcb6 100%);
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+      }
+      header {
+        background: linear-gradient(90deg, #43e97b 0%, #38f9d7 100%);
+        color: #fff;
+        padding: 2rem 0 1.2rem 0;
+        text-align: center;
+        box-shadow: 0 2px 12px rgba(67,233,123,0.10);
+      }
+      header h1 {
+        margin: 0 0 0.7rem 0;
+        font-size: 2.4rem;
+        letter-spacing: 1.5px;
+        font-weight: 700;
+        text-shadow: 0 2px 8px rgba(67,233,123,0.10);
+      }
+      nav {
+        margin-top: 0.5rem;
+      }
+      nav a {
+        color: #fff;
+        text-decoration: none;
+        margin: 0 1.5rem;
+        font-weight: 500;
+        font-size: 1.08rem;
+        padding: 0.3rem 0.8rem;
+        border-radius: 4px;
+        transition: background 0.2s, color 0.2s;
+      }
+      nav a:hover {
+        background: rgba(255,255,255,0.22);
+        color: #ffe066;
+      }
+      .main-flex {
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 3rem;
+        margin: 3.5rem auto 0 auto;
+        max-width: 1000px;
+        padding: 0 2rem;
+      }
+      .container {
+        background: #fff;
+        width: 370px;
+        padding: 2.2rem 2.5rem 2.5rem 2.5rem;
+        border-radius: 18px;
+        box-shadow: 0 6px 32px rgba(67,233,123,0.13);
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .side-info {
+        background: linear-gradient(120deg, #d4fc79 0%, #96e6a1 100%);
+        color: #2e5d34;
+        border-radius: 18px;
+        box-shadow: 0 6px 32px rgba(150,230,161,0.13);
+        padding: 2.2rem 2rem;
+        width: 320px;
+        font-size: 1.08rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      h2 {
+        color: #2e8b57;
+        margin-bottom: 1.7rem;
+        font-size: 1.5rem;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+      }
+      label {
+        display: block;
+        margin: 1.2rem 0 0.3rem 0;
+        color: #388e3c;
+        font-weight: 500;
+        letter-spacing: 0.2px;
+      }
+      input[type="number"] {
+        width: 100%;
+        padding: 0.6rem;
+        border: 1.5px solid #43e97b;
+        border-radius: 8px;
+        font-size: 1.05rem;
+        margin-bottom: 0.5rem;
+        box-sizing: border-box;
+        transition: border 0.2s;
+        background: #e6ffed;
+      }
+      input[type="number"]:focus {
+        border: 2px solid #2e8b57;
+        outline: none;
+        background: #b6fcb6;
+      }
+      button {
+        background: linear-gradient(90deg, #43e97b 0%, #38f9d7 100%);
+        color: #fff;
+        border: none;
+        padding: 0.8rem 1.5rem;
+        border-radius: 8px;
+        font-size: 1.08rem;
+        font-weight: 600;
+        cursor: pointer;
+        margin-top: 1.2rem;
+        transition: background 0.2s, box-shadow 0.2s;
+        box-shadow: 0 2px 8px rgba(67,233,123,0.10);
+      }
+      button:hover {
+        background: linear-gradient(90deg, #38f9d7 0%, #43e97b 100%);
+        box-shadow: 0 4px 16px rgba(56,249,215,0.13);
+      }
+      .result {
+        margin-top: 1.7rem;
+        font-size: 1.13rem;
+        color: #2e8b57;
+        background: #e0ffe6;
+        padding: 1rem 1.2rem;
+        border-radius: 8px;
+        min-height: 2.2rem;
+        font-weight: 500;
+        letter-spacing: 0.2px;
+        box-shadow: 0 2px 8px rgba(67,233,123,0.07);
+      }
+      @media (max-width: 900px) {
+        .main-flex {
+          flex-direction: column;
+          align-items: center;
+          gap: 2rem;
+        }
+        .container, .side-info {
+          width: 100%;
+          max-width: 400px;
+        }
+      }
+    </style>
+</head>
+<body>
+    <header>
+    <h1>WEATHER🌧️ </h1>
+    <nav>
+      <a href="index.html">Dashboard</a>
+      <a href="water.html">Water</a>
+      <a href="workers.html">Workers</a>
+        <a href="farm.html"> Management tips</a>
+    </nav>
+  </header>
+    <div class="container">
+        <div class="location">Thohoyandou, Limpopo</div>
+        <!-- Big Card: Current Day's Weather -->
+        <div class="current-weather">
+            <div class="day">Monday</div>
+            <div class="icon">🌤️</div>
+            <div class="temp">27°C</div>
+            <div class="desc">Partly Cloudy</div>
+        </div>
+        <!-- List: Weather for the rest of the week -->
+        <ul class="week-list">
+            <li>
+                <span class="icon">🌦️</span>
+                <span class="day">Tuesday</span>
+                <span class="temp">26°C</span>
+            </li>
+            <li>
+                <span class="icon">🌧️</span>
+                <span class="day">Wednesday</span>
+                <span class="temp">24°C</span>
+            </li>
+            <li>
+                <span class="icon">⛅</span>
+                <span class="day">Thursday</span>
+                <span class="temp">25°C</span>
+            </li>
+            <li>
+                <span class="icon">☀️</span>
+                <span class="day">Friday</span>
+                <span class="temp">29°C</span>
+            </li>
+            <li>
+                <span class="icon">🌩️</span>
+                <span class="day">Saturday</span>
+                <span class="temp">23°C</span>
+            </li>
+        </ul>
+    </div>
+</body>
+</html>
